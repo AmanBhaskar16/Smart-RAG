@@ -1,0 +1,26 @@
+{
+ "baseline": {
+  "n": 100,
+  "EM": 0.22,
+  "F1": 0.3099207459207459,
+  "accuracy": 0.36,
+  "accuracy_on_answered": 0.36,
+  "hallucination_rate": 0.64,
+  "avg_retrievals": 1.0,
+  "abstain_rate": 0.0,
+  "direct_answer_rate": 0.0,
+  "avg_latency_s": 3.6687368369102478
+ },
+ "smart": {
+  "n": 100,
+  "EM": 0.22,
+  "F1": 0.3257143967143968,
+  "accuracy": 0.39,
+  "accuracy_on_answered": 0.5,
+  "hallucination_rate": 0.39,
+  "avg_retrievals": 0.91,
+  "abstain_rate": 0.21999999999999997,
+  "direct_answer_rate": 0.09,
+  "avg_latency_s": 4.701519544124603
+ }
+}

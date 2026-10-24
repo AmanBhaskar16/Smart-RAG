@@ -1,0 +1,67 @@
+[
+ {
+  "tau_direct": 0.5,
+  "n": 50,
+  "EM": 0.22,
+  "F1": 0.321031746031746,
+  "accuracy": 0.46,
+  "accuracy_on_answered": 0.5227272727272727,
+  "hallucination_rate": 0.42,
+  "avg_retrievals": 0.46,
+  "abstain_rate": 0.12,
+  "direct_answer_rate": 0.54,
+  "avg_latency_s": 2.8355083370208742
+ },
+ {
+  "tau_direct": 0.65,
+  "n": 50,
+  "EM": 0.26,
+  "F1": 0.33333477633477626,
+  "accuracy": 0.46,
+  "accuracy_on_answered": 0.575,
+  "hallucination_rate": 0.34,
+  "avg_retrievals": 0.74,
+  "abstain_rate": 0.19999999999999996,
+  "direct_answer_rate": 0.26,
+  "avg_latency_s": 5.909618320465088
+ },
+ {
+  "tau_direct": 0.8,
+  "n": 50,
+  "EM": 0.24,
+  "F1": 0.33100144300144296,
+  "accuracy": 0.42,
+  "accuracy_on_answered": 0.5384615384615384,
+  "hallucination_rate": 0.36,
+  "avg_retrievals": 0.88,
+  "abstain_rate": 0.21999999999999997,
+  "direct_answer_rate": 0.12,
+  "avg_latency_s": 5.334516501426696
+ },
+ {
+  "tau_direct": 0.9,
+  "n": 50,
+  "EM": 0.22,
+  "F1": 0.2749696969696969,
+  "accuracy": 0.34,
+  "accuracy_on_answered": 0.4358974358974359,
+  "hallucination_rate": 0.44,
+  "avg_retrievals": 0.98,
+  "abstain_rate": 0.21999999999999997,
+  "direct_answer_rate": 0.02,
+  "avg_latency_s": 7.969435548782348
+ },
+ {
+  "tau_direct": 1.01,
+  "n": 50,
+  "EM": 0.22,
+  "F1": 0.2749696969696969,
+  "accuracy": 0.34,
+  "accuracy_on_answered": 0.4358974358974359,
+  "hallucination_rate": 0.44,
+  "avg_retrievals": 1.0,
+  "abstain_rate": 0.21999999999999997,
+  "direct_answer_rate": 0.0,
+  "avg_latency_s": 4.825412793159485
+ }
+]
