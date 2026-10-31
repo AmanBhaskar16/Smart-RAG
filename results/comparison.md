@@ -9,4 +9,4 @@
 | avg_retrievals | 1.000 | 0.910 |
 | abstain_rate | 0.000 | 0.220 |
 | direct_answer_rate | 0.000 | 0.090 |
-| avg_latency_s | 3.669 | 4.702 |
+| avg_latency_s | 3.580 | 4.384 |

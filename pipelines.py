@@ -9,13 +9,14 @@ def _ctx(hits):
 
 class BaselineRAG:
     """Always retrieve, always answer."""
-    def __init__(self, retriever, generator):
+    def __init__(self, retriever, generator, conf_mode=C.CONF_MODE):
         self.r, self.g = retriever, generator
+        self.conf_mode = conf_mode
 
     def run(self, q):
         t0 = time.time()
         hits = self.r.search(q, C.TOP_K)
-        ans, conf = self.g.generate(q, _ctx(hits))
+        ans, conf = self.g.generate(q, _ctx(hits), conf_mode=self.conf_mode)
         return {"answer": ans, "action": "retrieve", "retrievals": 1,
                 "confidence": conf, "latency": time.time() - t0}
 
@@ -29,18 +30,20 @@ class SmartRAG:
             final < tau_abstain           -> ABSTAIN
             else                          -> answer from retrieved context
     """
-    def __init__(self, retriever, generator, tau_direct=C.TAU_DIRECT, tau_abstain=C.TAU_ABSTAIN):
+    def __init__(self, retriever, generator, tau_direct=C.TAU_DIRECT,
+                 tau_abstain=C.TAU_ABSTAIN, conf_mode=C.CONF_MODE):
         self.r, self.g = retriever, generator
         self.tau_direct, self.tau_abstain = tau_direct, tau_abstain
+        self.conf_mode = conf_mode
 
     def run(self, q):
         t0 = time.time()
-        ans, conf = self.g.generate(q)
+        ans, conf = self.g.generate(q, conf_mode=self.conf_mode)
         if conf >= self.tau_direct:
             return {"answer": ans, "action": "answer", "retrievals": 0,
                     "confidence": conf, "latency": time.time() - t0}
         hits = self.r.search(q, C.TOP_K)
-        ans, a_conf = self.g.generate(q, _ctx(hits))
+        ans, a_conf = self.g.generate(q, _ctx(hits), conf_mode=self.conf_mode)
         support = self.r.support(ans, [t for t, _ in hits])
         final = 0.5 * a_conf + 0.5 * support
         if final < self.tau_abstain:

@@ -6,3 +6,6 @@ MAX_NEW_TOKENS = 24
 # Smart RAG thresholds (tune with sweep.py)
 TAU_DIRECT = 0.80    # closed-book confidence >= this -> answer without retrieval
 TAU_ABSTAIN = 0.45   # post-retrieval confidence < this -> abstain
+
+# Confidence mode: "mean" | "min" | "blend"
+CONF_MODE = "mean"

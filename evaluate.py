@@ -44,15 +44,17 @@ if __name__ == "__main__":
     ap.add_argument("--n", type=int, default=200)
     ap.add_argument("--tau_direct", type=float, default=C.TAU_DIRECT)
     ap.add_argument("--tau_abstain", type=float, default=C.TAU_ABSTAIN)
+    ap.add_argument("--conf_mode", choices=["mean", "min", "blend"], default=C.CONF_MODE)
     a = ap.parse_args()
 
     os.makedirs("results", exist_ok=True)
     questions, corpus = load_hotpot(a.n)
-    print(f"{len(questions)} questions, {len(corpus)} passages")
+    print(f"{len(questions)} questions, {len(corpus)} passages, conf_mode={a.conf_mode}")
     ret, gen = Retriever(corpus, C.EMBED_MODEL), Generator(C.LLM_MODEL, C.MAX_NEW_TOKENS)
 
-    base = run(BaselineRAG(ret, gen), questions, "Baseline RAG")
-    smart = run(SmartRAG(ret, gen, a.tau_direct, a.tau_abstain), questions, "Smart RAG")
+    base = run(BaselineRAG(ret, gen, conf_mode=a.conf_mode), questions, "Baseline RAG")
+    smart = run(SmartRAG(ret, gen, a.tau_direct, a.tau_abstain, conf_mode=a.conf_mode),
+                questions, "Smart RAG")
     json.dump(base, open("results/baseline_results.json", "w"), indent=1)
     json.dump(smart, open("results/smart_results.json", "w"), indent=1)
 

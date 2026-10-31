@@ -9,7 +9,7 @@
   "avg_retrievals": 1.0,
   "abstain_rate": 0.0,
   "direct_answer_rate": 0.0,
-  "avg_latency_s": 3.6687368369102478
+  "avg_latency_s": 3.5803460812568666
  },
  "smart": {
   "n": 100,
@@ -21,6 +21,6 @@
   "avg_retrievals": 0.91,
   "abstain_rate": 0.21999999999999997,
   "direct_answer_rate": 0.09,
-  "avg_latency_s": 4.701519544124603
+  "avg_latency_s": 4.384197611808776
  }
 }

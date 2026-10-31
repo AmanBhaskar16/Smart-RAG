@@ -6,8 +6,9 @@ from generator import Generator
 from pipelines import SmartRAG
 
 questions, corpus = load_hotpot(200)
-smart = SmartRAG(Retriever(corpus, C.EMBED_MODEL), Generator(C.LLM_MODEL, C.MAX_NEW_TOKENS))
-print("Smart RAG demo. Type a question (or 'q' to quit).")
+smart = SmartRAG(Retriever(corpus, C.EMBED_MODEL), Generator(C.LLM_MODEL, C.MAX_NEW_TOKENS),
+                 conf_mode=C.CONF_MODE)
+print(f"Smart RAG demo (conf_mode={C.CONF_MODE}). Type a question (or 'q' to quit).")
 while True:
     q = input("\nQ> ").strip()
     if q.lower() in {"q", "quit"}: break
