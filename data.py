@@ -2,8 +2,8 @@
 from datasets import load_dataset
 
 
-def load_hotpot(n=200, split="validation"):
-    ds = load_dataset("hotpotqa/hotpot_qa", "distractor", split=f"{split}[:{n}]")
+def load_hotpot(n=200, split="validation", offset=0):
+    ds = load_dataset("hotpotqa/hotpot_qa", "distractor", split=f"{split}[{offset}:{offset + n}]")
     questions, corpus, seen = [], [], set()
     for ex in ds:
         questions.append({"id": ex["id"], "question": ex["question"], "answer": ex["answer"]})

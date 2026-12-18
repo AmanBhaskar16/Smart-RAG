@@ -6,8 +6,10 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 class Generator:
     def __init__(self, model_name, max_new_tokens=24):
         self.tok = AutoTokenizer.from_pretrained(model_name)
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        dtype = torch.float16 if device == "cuda" else torch.float32
         self.model = AutoModelForCausalLM.from_pretrained(
-            model_name, torch_dtype=torch.float32)
+            model_name, torch_dtype=dtype).to(device)
         self.model.eval()
         self.max_new_tokens = max_new_tokens
 

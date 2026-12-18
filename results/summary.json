@@ -1,26 +1,28 @@
 {
+ "split": "train",
+ "offset": 0,
  "baseline": {
-  "n": 100,
-  "EM": 0.22,
-  "F1": 0.3099207459207459,
-  "accuracy": 0.36,
-  "accuracy_on_answered": 0.36,
-  "hallucination_rate": 0.64,
+  "n": 10000,
+  "EM": 0.251,
+  "F1": 0.32295991628733756,
+  "accuracy": 0.3649,
+  "accuracy_on_answered": 0.3649,
+  "hallucination_rate": 0.6351,
   "avg_retrievals": 1.0,
   "abstain_rate": 0.0,
   "direct_answer_rate": 0.0,
-  "avg_latency_s": 3.6687368369102478
+  "avg_latency_s": 2.155238833618164
  },
  "smart": {
-  "n": 100,
-  "EM": 0.22,
-  "F1": 0.3257143967143968,
-  "accuracy": 0.39,
-  "accuracy_on_answered": 0.5,
-  "hallucination_rate": 0.39,
-  "avg_retrievals": 0.91,
-  "abstain_rate": 0.21999999999999997,
-  "direct_answer_rate": 0.09,
-  "avg_latency_s": 4.701519544124603
+  "n": 10000,
+  "EM": 0.2177,
+  "F1": 0.28309756870543895,
+  "accuracy": 0.3229,
+  "accuracy_on_answered": 0.39483981413548547,
+  "hallucination_rate": 0.4949,
+  "avg_retrievals": 0.9131,
+  "abstain_rate": 0.18220000000000003,
+  "direct_answer_rate": 0.0869,
+  "avg_latency_s": 2.8762857495307923
  }
 }

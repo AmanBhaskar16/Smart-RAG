@@ -10,7 +10,7 @@ class Retriever:
                                      show_progress_bar=True)
 
     def search(self, query, k=4):
-        q = self.model.encode([query], normalize_embeddings=True)[0]
+        q = self.model.encode([query], normalize_embeddings=True, show_progress_bar=False)[0]
         sims = self.emb @ q
         idx = np.argsort(-sims)[:k]
         return [(self.corpus[i], float(sims[i])) for i in idx]
@@ -19,6 +19,6 @@ class Retriever:
         """Max cosine similarity between the answer and retrieved passages (evidence support)."""
         if not answer.strip():
             return 0.0
-        a = self.model.encode([answer], normalize_embeddings=True)[0]
-        p = self.model.encode(passages, normalize_embeddings=True)
+        a = self.model.encode([answer], normalize_embeddings=True, show_progress_bar=False)[0]
+        p = self.model.encode(passages, normalize_embeddings=True, show_progress_bar=False)
         return float(np.max(p @ a))

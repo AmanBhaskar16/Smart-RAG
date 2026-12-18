@@ -28,41 +28,62 @@ def summarize(rows):
     }
 
 
-def run(pipe, questions, name):
+def _save_json(data, path):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1)
+
+
+def run(pipe, questions, name, out_path=None, save_every=100, resume=False):
     rows = []
-    for q in tqdm(questions, desc=name):
+    if resume and out_path and os.path.exists(out_path):
+        with open(out_path, encoding="utf-8") as f:
+            rows = json.load(f)
+        print(f"[{name}] Resuming from {len(rows)}/{len(questions)} saved results")
+        questions = questions[len(rows):]
+
+    for i, q in enumerate(tqdm(questions, desc=name), start=1):
         o = pipe.run(q["question"])
         o.update(question=q["question"], gold=q["answer"],
                  em=em(o["answer"], q["answer"]), f1=f1(o["answer"], q["answer"]),
                  correct=correct(o["answer"], q["answer"]) and o["action"] != "abstain")
         rows.append(o)
+        if out_path and save_every > 0 and i % save_every == 0:
+            _save_json(rows, out_path)
+
+    if out_path:
+        _save_json(rows, out_path)
     return rows
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, default=200)
+    ap.add_argument("--n", type=int, default=C.N_SAMPLES)
+    ap.add_argument("--split", type=str, default=C.SPLIT)
+    ap.add_argument("--offset", type=int, default=0)
     ap.add_argument("--tau_direct", type=float, default=C.TAU_DIRECT)
     ap.add_argument("--tau_abstain", type=float, default=C.TAU_ABSTAIN)
+    ap.add_argument("--save_every", type=int, default=100)
+    ap.add_argument("--resume", action="store_true")
     a = ap.parse_args()
 
     os.makedirs("results", exist_ok=True)
-    questions, corpus = load_hotpot(a.n)
-    print(f"{len(questions)} questions, {len(corpus)} passages")
+    questions, corpus = load_hotpot(a.n, split=a.split, offset=a.offset)
+    print(f"{len(questions)} questions ({a.split}[{a.offset}:{a.offset + a.n}]), {len(corpus)} passages")
     ret, gen = Retriever(corpus, C.EMBED_MODEL), Generator(C.LLM_MODEL, C.MAX_NEW_TOKENS)
 
-    base = run(BaselineRAG(ret, gen), questions, "Baseline RAG")
-    smart = run(SmartRAG(ret, gen, a.tau_direct, a.tau_abstain), questions, "Smart RAG")
-    json.dump(base, open("results/baseline_results.json", "w"), indent=1)
-    json.dump(smart, open("results/smart_results.json", "w"), indent=1)
+    base = run(BaselineRAG(ret, gen), questions, "Baseline RAG",
+               out_path="results/baseline_results.json", save_every=a.save_every, resume=a.resume)
+    smart = run(SmartRAG(ret, gen, a.tau_direct, a.tau_abstain), questions, "Smart RAG",
+                out_path="results/smart_results.json", save_every=a.save_every, resume=a.resume)
 
     sb, ss = summarize(base), summarize(smart)
-    json.dump({"baseline": sb, "smart": ss}, open("results/summary.json", "w"), indent=1)
+    _save_json({"split": a.split, "offset": a.offset, "baseline": sb, "smart": ss}, "results/summary.json")
 
     lines = ["| Metric | Baseline RAG | Smart RAG |", "|---|---|---|"]
     for k in sb:
         f = lambda v: f"{v:.3f}" if isinstance(v, float) else str(v)
         lines.append(f"| {k} | {f(sb[k])} | {f(ss[k])} |")
     table = "\n".join(lines)
-    open("results/comparison.md", "w").write(table)
+    with open("results/comparison.md", "w", encoding="utf-8") as f:
+        f.write(table)
     print("\n" + table)

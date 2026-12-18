@@ -3,6 +3,10 @@ LLM_MODEL = "Qwen/Qwen2.5-0.5B-Instruct"   # CPU ok. GPU/Colab: "Qwen/Qwen2.5-1.
 TOP_K = 4
 MAX_NEW_TOKENS = 24
 
+# Dataset defaults
+SPLIT = "train"
+N_SAMPLES = 10000
+
 # Smart RAG thresholds (tune with sweep.py)
 TAU_DIRECT = 0.80    # closed-book confidence >= this -> answer without retrieval
 TAU_ABSTAIN = 0.45   # post-retrieval confidence < this -> abstain

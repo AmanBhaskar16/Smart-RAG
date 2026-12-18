@@ -1,12 +1,12 @@
 | Metric | Baseline RAG | Smart RAG |
 |---|---|---|
-| n | 100 | 100 |
-| EM | 0.220 | 0.220 |
-| F1 | 0.310 | 0.326 |
-| accuracy | 0.360 | 0.390 |
-| accuracy_on_answered | 0.360 | 0.500 |
-| hallucination_rate | 0.640 | 0.390 |
-| avg_retrievals | 1.000 | 0.910 |
-| abstain_rate | 0.000 | 0.220 |
-| direct_answer_rate | 0.000 | 0.090 |
-| avg_latency_s | 3.669 | 4.702 |
+| n | 10000 | 10000 |
+| EM | 0.251 | 0.218 |
+| F1 | 0.323 | 0.283 |
+| accuracy | 0.365 | 0.323 |
+| accuracy_on_answered | 0.365 | 0.395 |
+| hallucination_rate | 0.635 | 0.495 |
+| avg_retrievals | 1.000 | 0.913 |
+| abstain_rate | 0.000 | 0.182 |
+| direct_answer_rate | 0.000 | 0.087 |
+| avg_latency_s | 2.155 | 2.876 |
